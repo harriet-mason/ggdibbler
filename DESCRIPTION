@@ -10,7 +10,8 @@ Authors@R: c(
     person("Sarah", "Goodwin", , "sarah.goodwin@monash.edu", role = c("aut", "ths"),
            comment = c(ORCID = "0000-0001-8894-8282")),
     person("Susan", "VanderPlas", , "susan.vanderplas@unl.edu", role = c("aut", "ths"),
-           comment = c(ORCID = "0000-0002-3803-0972"))
+           comment = c(ORCID = "0000-0002-3803-0972")),
+    person("Mansi", "Aggarwal", role = c("ctb"))
   )
 Maintainer: Harriet Mason <harriet.m.mason@gmail.com>
 Description: A 'ggplot2' extension for visualising uncertainty with the goal
