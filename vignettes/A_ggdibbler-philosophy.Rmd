@@ -48,27 +48,19 @@ The main idea of `ggdibbler` is that we are making visualisations of random matr
 
 ```{r}
 
-p4 <- ggplot(faithfuld, aes(waiting, eruptions)) + 
+p3 <- ggplot(faithfuld, aes(waiting, eruptions)) + 
   geom_raster(aes(fill = density)) +
-  theme(legend.position = "bottom")
+  theme(legend.position = "none")
 
-p3 <- ggplot(uncertain_faithfuld, aes(waiting, eruptions)) + 
-  geom_raster_sample(aes(fill = density0)) +
-  theme(legend.position = "bottom")
 
 p2 <- ggplot(uncertain_faithfuld, aes(waiting, eruptions)) + 
   geom_raster_sample(aes(fill = density)) +
-  theme(legend.position = "bottom")
+  theme(legend.position = "none")
 
-# p1 <- ggplot(faithfuld |> 
-#                mutate(density = dist_normal(density, 0.02)), 
-#              aes(waiting, eruptions, fill = density)) + 
-#   geom_raster_sample(aes(fill = density)) +
-#   theme(legend.position = "bottom")
 
 p1 <- ggplot(uncertain_faithfuld, aes(waiting, eruptions)) + 
   geom_raster_sample(aes(fill = density2)) +
-  theme(legend.position = "bottom")
+  theme(legend.position = "none")
 
 
 pv <- ggplot() +
@@ -80,7 +72,7 @@ pv <- ggplot() +
   theme_void()
 
 
-pv / (p1 | p2 | p3 | p4 ) &
+pv / (p1 | p2 | p3 ) &
   scale_fill_viridis_c()
 
 ```
@@ -95,17 +87,16 @@ p1 <- ggplot(smaller_diamonds,
        aes(x = "", fill=clarity)) + 
   geom_bar(width =  1) + 
   scale_fill_discrete_sequential(palette = "YlGnBu") +
-  theme(legend.position = "bottom", legend) +
+  theme(legend.position = "none") +
   coord_polar(theta="y") 
 
 p2 <- ggplot(smaller_uncertain_diamonds, aes(x = "", fill=clarity)) + 
   geom_bar_sample(width =  1) + 
   scale_fill_discrete_sequential(palette = "YlGnBu") +
-  theme(legend.position = "bottom", legend) +
+  theme(legend.position = "none") +
   coord_polar(theta="y") 
 
-p1 + p2 +
-  plot_layout(guides = 'collect')
+p1 + p2 
 ```
 
 
@@ -337,25 +328,20 @@ There are some other weird over plotting edge things you can utilise to make the
 
 
 ```{r graph3, fig.width=6, fig.height=4}
-jitter = position_jitter(width=0.01, height=0.01)
-p1 <- ggraph(graph_sample, layout = 'fr', weights = weight) + 
-  geom_edge_link(aes(group=drawID), position=jitter, alpha=0.1, 
-                 linewidth=0.05) + 
-  geom_node_point(size=5)
 
 # uncertainty indicated by transparency
-p2 <- ggraph(graph_sample, layout = 'fr', weights = weight) + 
+p1 <- ggraph(graph_sample, layout = 'fr', weights = weight) + 
   geom_edge_link(aes(group=drawID), alpha=0.005,
                  linewidth=2) + 
   geom_node_point()
 
 # Thickness = probability of an edge (thicker = more probable)
-p3 <- ggraph(graph_sample, layout = 'fr', weights = weight) + 
+p2 <- ggraph(graph_sample, layout = 'fr', weights = weight) + 
   geom_edge_parallel0(aes(group=drawID),
                       sep = unit(0.05, "mm"), alpha=0.3, linewidth=0.1) + 
   geom_node_point(size=15)
 
-p1 + p2 + p3
+p1 + p2
 
 ```
 
