@@ -14,6 +14,8 @@
 - **Susan VanderPlas**. Author, thesis advisor.
   [](https://orcid.org/0000-0002-3803-0972)
 
+- **Mansi Aggarwal**. Contributor.
+
 ## Citation
 
 Source:

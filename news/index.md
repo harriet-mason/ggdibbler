@@ -2,6 +2,10 @@
 
 ## ggdibbler (development version)
 
+## ggdibbler 0.6.9
+
+- Made large changes to the vignette
+
 ## ggdibbler 0.6.8
 
 - Removed uncertain_diamonds as it was incorrect and a full uncertain
