@@ -21,10 +21,23 @@
 Source:
 [`inst/CITATION`](https://github.com/harriet-mason/ggdibbler/blob/main/inst/CITATION)
 
+Mason H, Cook D, Goodwin S, VanderPlas S (2026). “A Mathematical
+Framework and Software Implementation for Uncertainty Visualisation.”
+*Journal of Computational and Graphical Statistics*.
+[doi:10.1080/10618600.2026.2759709](https://doi.org/10.1080/10618600.2026.2759709).
+
+    @Article{,
+      title = {A Mathematical Framework and Software Implementation for Uncertainty Visualisation},
+      author = {Harriet Mason and Dianne Cook and Sarah Goodwin and Susan VanderPlas},
+      journal = {Journal of Computational and Graphical Statistics},
+      year = {2026},
+      doi = {10.1080/10618600.2026.2759709},
+    }
+
 Mason H, Cook D, Goodwin S, VanderPlas S (2026). *ggdibbler: Add
 Uncertainty to Data Visualisations*.
 [doi:10.32614/CRAN.package.ggdibbler](https://doi.org/10.32614/CRAN.package.ggdibbler).
-R package version 0.6.5, <https://github.com/harriet-mason/ggdibbler>.
+R package version 0.6.5.
 
     @Manual{,
       title = {ggdibbler: Add Uncertainty to Data Visualisations},
@@ -32,5 +45,4 @@ R package version 0.6.5, <https://github.com/harriet-mason/ggdibbler>.
       year = {2026},
       note = {R package version 0.6.5},
       doi = {10.32614/CRAN.package.ggdibbler},
-      url = {https://github.com/harriet-mason/ggdibbler},
     }
