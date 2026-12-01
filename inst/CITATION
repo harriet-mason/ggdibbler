@@ -3,7 +3,7 @@ bibentry(
   title    = "A Mathematical Framework and Software Implementation for Uncertainty Visualisation",
   author   = c(person("Harriet", "Mason"), person("Dianne", "Cook"),
                person("Sarah", "Goodwin"), person("Susan", "VanderPlas")),
-  journal  = "Journal of Computational and Graphical Statistics"",
+  journal  = "Journal of Computational and Graphical Statistics",
   year         = "2026",
   doi          = "10.1080/10618600.2026.2759709",
   header       = "To cite the theoretical approach"
