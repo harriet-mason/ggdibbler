@@ -1,10 +1,21 @@
 bibentry(
+  bibtype  = "Article",
+  title    = "A Mathematical Framework and Software Implementation for Uncertainty Visualisation",
+  author   = c(person("Harriet", "Mason"), person("Dianne", "Cook"),
+               person("Sarah", "Goodwin"), person("Susan", "VanderPlas")),
+  journal  = "Journal of Computational and Graphical Statistics"",
+  year         = "2026",
+  doi          = "10.1080/10618600.2026.2759709",
+  header       = "To cite the theoretical approach"
+)
+
+bibentry(
   bibtype  = "Manual",
   title    = "ggdibbler: Add Uncertainty to Data Visualisations",
   author   = c(person("Harriet", "Mason"), person("Dianne", "Cook"),
                person("Sarah", "Goodwin"), person("Susan", "VanderPlas")),
   year     = 2026,
   note     = "R package version 0.6.5",
-  doi      = "10.32614/CRAN.package.ggdibbler",
-  url      = "https://github.com/harriet-mason/ggdibbler"
+  doi      = {10.32614/CRAN.package.ggdibbler},
+  header       = "To cite the ggdibbler software"
 )
