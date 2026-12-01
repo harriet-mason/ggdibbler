@@ -16,6 +16,6 @@ bibentry(
                person("Sarah", "Goodwin"), person("Susan", "VanderPlas")),
   year     = 2026,
   note     = "R package version 0.6.5",
-  doi      = {10.32614/CRAN.package.ggdibbler},
-  header       = "To cite the ggdibbler software"
+  doi      = "10.32614/CRAN.package.ggdibbler",
+  header   = "To cite the ggdibbler software"
 )
