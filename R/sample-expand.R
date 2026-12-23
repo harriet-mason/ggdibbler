@@ -23,7 +23,7 @@
 sample_expand <- function(data, times=10, seed=NULL){ 
   # Check for at least one distribution vector
   distcols <- get_dist_cols(data)
-  if(length(distcols)==0) return(data |> dplyr::mutate(drawID=0))
+  if(length(distcols)==0) return(data |> dplyr::mutate(drawID=as.factor(1)))
   
   # set seed if not null
   if(!is.null(seed)) set.seed(seed)
@@ -83,7 +83,16 @@ get_discrete_cols <- function(data){
 dibble_to_tibble <- function(data, params) {
   # return data if deterministic
   distcols <- get_dist_cols(data)
-  if(length(distcols)==0) return(data|> dplyr::mutate(drawID=0))
+  if(length(distcols)==0) {
+    return(
+      data |>
+        dplyr::mutate(
+          drawID = as.factor(1),
+          ogroup = as.numeric(as.factor(group))
+        ) |>
+        as.data.frame()
+    )
+  }
   
   # expand data
   data <- sample_expand(data, params$times, params$seed) 

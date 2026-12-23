@@ -29,3 +29,30 @@ test_that("geom_tile_sample tests", {
 }
 )
 
+test_that("geom_tile_sample works with deterministic data", {
+  df <- tibble::tibble(
+    x = c(1, 2, 3),
+    y = c(0, 0, 0),
+    z = c("A", "B", "C")
+  )
+  p_ref <- ggplot(df, aes(x, y, fill = z)) +
+    geom_tile()
+  p_sample <- ggplot(df, aes(x, y, fill = z)) +
+    geom_tile_sample()
+
+  ref_data <- ggplot_build(p_ref)$data[[1]]
+  sample_data <- ggplot_build(p_sample)$data[[1]]
+  cols <- c("x", "y", "xmin", "xmax", "ymin", "ymax", "fill", "width", "height")
+  expect_equal(sample_data[, cols], ref_data[, cols])
+
+  df_cont <- tibble::tibble(x = c(1, 2, 3), y = c(0, 0, 0), z = c(1, 2, 3))
+  p_cont_ref <- ggplot(df_cont, aes(x, y, fill = z)) +
+    geom_tile()
+  p_cont_sample <- ggplot(df_cont, aes(x, y, fill = z)) +
+    geom_tile_sample()
+  expect_equal(
+    ggplot_build(p_cont_sample)$data[[1]][, cols],
+    ggplot_build(p_cont_ref)$data[[1]][, cols]
+  )
+})
+
